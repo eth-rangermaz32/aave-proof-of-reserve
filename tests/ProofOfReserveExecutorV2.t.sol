@@ -9,9 +9,9 @@ import {ProofOfReserveExecutorV2} from '../src/contracts/ProofOfReserveExecutorV
 
 import {IPool, ReserveConfigurationMap} from '../src/dependencies/IPool.sol';
 import {IPoolAddressProvider} from '../src/dependencies/IPoolAddressProvider.sol';
-import {ReserveConfiguration} from './ReserveConfiguration.sol';
+import {ReserveConfiguration} from './helpers/ReserveConfiguration.sol';
 
-contract ProofOfReserveTest is Test {
+contract ProofOfReserveExecutorV2Test is Test {
   ProofOfReserve private proofOfReserve;
   ProofOfReserveExecutorV2 private proofOfReserveExecutorV2;
   uint256 private avalancheFork;
@@ -156,6 +156,7 @@ contract ProofOfReserveTest is Test {
     vm.expectEmit(true, false, false, true);
     emit EmergencyActionExecuted(USER);
 
+    // TODO: change to risk admin
     setPoolAdmin();
 
     vm.prank(USER);
